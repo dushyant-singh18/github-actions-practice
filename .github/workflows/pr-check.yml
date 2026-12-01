@@ -1,0 +1,17 @@
+nam: pr checks
+
+on:
+  pull_request:
+    branch:
+      - main
+
+jobs:
+  pr-check:
+    runs-on: ubuntu-latest
+
+  steps:
+    - name: chackout code
+      uses: actions/chackout@7
+
+    - name: print the name of branch
+      run: echo"print the name of branch is ${{ github.ref_name }}" 

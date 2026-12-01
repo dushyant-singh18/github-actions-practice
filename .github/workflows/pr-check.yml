@@ -14,4 +14,7 @@ jobs:
       uses: actions/chackout@7
 
     - name: print the name of branch
-      run: echo"print the name of branch is ${{ github.ref_name }}" 
+      run: echo"print the name of branch is ${{ github.ref_name }}"
+
+    - name: print user name
+      run: echo" user name $usernmae"

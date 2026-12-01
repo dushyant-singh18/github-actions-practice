@@ -1,4 +1,4 @@
-nam: pr checks
+name: pr checks
 
 on: push
 
@@ -7,11 +7,11 @@ jobs:
     runs-on: ubuntu-latest
 
   steps:
-    - name: chackout code
-      uses: actions/chackout@7
+   - name: checkout code
+      uses: actions/checkout@7
 
-    - name: print the name of branch
+   - name: print the name of branch
       run: echo"print the name of branch is ${{ github.ref_name }}"
 
-    - name: print user name
+   - name: print user name
       run: echo" user name $usernmae"

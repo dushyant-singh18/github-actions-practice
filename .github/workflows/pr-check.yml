@@ -1,9 +1,6 @@
 nam: pr checks
 
-on:
-  pull_request:
-    branch:
-      - main
+on: push
 
 jobs:
   pr-check:

@@ -20,3 +20,6 @@ jobs:
 
       - name: Print User Name
         run: echo "User name is ${{ github.actor }}"
+
+      - name: print current date
+        run: date

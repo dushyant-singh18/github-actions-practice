@@ -20,4 +20,4 @@ jobs:
         run: echo "select environment is ${{ inputs.environment}}"
 
       - name: deployment
-        run: echo "starting deployment to ${{ input.environment }}"
+        run: echo "starting deployment to ${{ inputs.environment }}"

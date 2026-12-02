@@ -1,0 +1,37 @@
+name: matrix
+
+on:
+  push:
+    braches:
+      - main
+
+jobs:
+  code-testing:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      Fail-fast: false
+
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+        os: [ubuntu-latest, windows-latest]
+
+        exclude:
+          - python-version: '3.10'
+            os: windows-latest
+
+  steps:
+    - name: code checkout
+      uses: actions/checkout@v7
+
+    - name: setup python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Display Python version
+      run: python -c "import sys; print(sys.version)"
+
+    - name: Test failure
+      if: matrix.python-version == '3.11' && matrix.os == 'ubuntu-latest'
+      run: exit 1

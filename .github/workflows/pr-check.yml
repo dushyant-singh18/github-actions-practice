@@ -1,17 +1,21 @@
-nam: pr checks
+
+name: PR Checks
 
 on:
-  pull_request:
-    branch:
+ pull_request:
+    branches:
       - main
 
 jobs:
   pr-check:
     runs-on: ubuntu-latest
 
-  steps:
-    - name: chackout code
-      uses: actions/chackout@7
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: print the name of branch
-      run: echo"print the name of branch is ${{ github.ref_name }}" 
+      - name: Print Branch Name
+        run: echo "Branch name is ${{ github.head_ref }}"
+
+      - name: Print User Name
+        run: echo "User name is ${{ github.actor }}"

@@ -2,8 +2,8 @@ name: matrix
 
 on:
   push_request:
-    branch:
-      -  main
+    branches:
+      - main
 
 jobs:
   code-test:

@@ -1,0 +1,23 @@
+name: manual deployment
+
+on:
+  workflow_dispatch:
+    input:
+      environment:
+        description: 'select deployment environment'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    run-on: ubuntu-latest
+
+    steps:
+      - name: Print environment
+        run: echo "select environment is ${{ input.environment}}"
+
+      - name: deployment
+        run: echo "starting deployment to ${{input.environment}}"
